@@ -1,0 +1,69 @@
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 10px 28px -8px rgba(107, 98, 175, 0.14);
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 32px -6px rgba(94, 86, 152, 0.18);
+}
+
+.neu-primary {
+  box-shadow: -4px -4px 10px rgba(255, 255, 255, 0.78), 4px 4px 12px rgba(94, 86, 152, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.neu-primary:active {
+  box-shadow: inset 3px 3px 7px rgba(47, 38, 102, 0.38), inset -2px -2px 6px rgba(172, 162, 235, 0.35);
+}
+
+.neu-surface {
+  box-shadow: -3px -3px 8px rgba(255, 255, 255, 0.85), 3px 3px 8px rgba(164, 158, 206, 0.32);
+}
+
+.neu-inset {
+  box-shadow: inset 3px 3px 7px rgba(164, 158, 206, 0.32), inset -3px -3px 7px rgba(255, 255, 255, 0.85);
+  background: #EDEBFA;
+}
+
+.neu-check-box {
+  box-shadow: inset 2px 2px 5px rgba(164, 158, 206, 0.38), inset -2px -2px 5px rgba(255, 255, 255, 0.9);
+}
+
+input:checked + .neu-check-box {
+  background-color: #40674D;
+  box-shadow: -2px -2px 6px rgba(255, 255, 255, 0.8), 2px 2px 6px rgba(64, 103, 77, 0.32);
+}
+
+.neu-toggle-track {
+  box-shadow: inset 2px 2px 5px rgba(164, 158, 206, 0.35), inset -2px -2px 5px rgba(255, 255, 255, 0.85);
+}
+
+.neu-toggle-thumb {
+  box-shadow: 0 2px 5px rgba(51, 51, 68, 0.22);
+}
+
+body.compact-cards .task-card {
+  padding: 10px 12px;
+}

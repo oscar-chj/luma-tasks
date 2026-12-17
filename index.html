@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Dashboard — Luma Tasks</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home" class="bg-gradient-to-br from-surface via-surface to-surface-container min-h-screen text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="relative max-w-[390px] mx-auto min-h-screen px-page-margin pt-6 pb-dock-offset overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute -top-12 -right-12 w-52 h-52 rounded-full bg-muted-purple/20 blur-2xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-72 -left-16 w-48 h-48 rounded-full bg-dusty-blue/25 blur-2xl"></div>
+
+    <header class="relative z-10 flex items-center justify-between gap-gutter-md mb-section">
+      <div class="flex flex-col gap-gutter-xs">
+        <p class="font-body text-body-sm text-on-surface-variant tabular-nums">Thursday, Dec 17, 2026</p>
+        <h1 class="font-headline text-display-lg-mobile text-on-surface text-balance">Good morning, Alex!</h1>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">Small steps today build lasting momentum.</p>
+      </div>
+      <a href="profile.html" aria-label="Open profile" class="shrink-0 mt-1 rounded-full p-0.5 neu-surface bg-surface">
+        <img src="assets/avatar.png" alt="Alex Rivera" class="w-11 h-11 rounded-full object-cover">
+      </a>
+    </header>
+
+    <main class="relative z-10 flex flex-col gap-gutter-xl">
+      <article class="glass-card rounded-xl p-gutter-xl flex items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <p class="font-body text-body-sm text-on-surface-variant">Today's progress</p>
+          <h2 class="font-headline text-headline-md text-on-surface">
+            <span id="progress-count" class="tabular-nums">0/0</span> completed
+          </h2>
+          <p id="progress-subtitle" class="font-body text-body-sm text-on-surface-variant">0 tasks remaining</p>
+        </div>
+
+        <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+          <svg class="w-16 h-16 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="32" fill="none" stroke="#DCDCF4" stroke-width="8"></circle>
+            <circle id="progress-ring" cx="40" cy="40" r="32" fill="none" stroke="#8B82C8" stroke-width="8" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="201.06" style="transition: stroke-dashoffset 220ms ease-out;"></circle>
+          </svg>
+          <span id="progress-percent" class="absolute font-headline text-body-md text-on-surface tabular-nums">0%</span>
+        </div>
+      </article>
+
+      <section aria-labelledby="categories-heading" class="flex flex-col gap-gutter-sm">
+        <h2 id="categories-heading" class="font-headline text-title-md text-on-surface">Categories</h2>
+        <div class="grid grid-cols-4 gap-gutter-sm items-stretch">
+          <a href="tasks.html?category=Personal" class="glass-card rounded-DEFAULT py-gutter-md px-gutter-sm h-full flex flex-col items-center justify-center gap-gutter-xs text-center transition-transform duration-tap-feedback active:scale-95">
+            <span data-cat-count="Personal" class="font-mono text-title-md text-primary tabular-nums">0</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Personal</span>
+          </a>
+          <a href="tasks.html?category=Study" class="glass-card rounded-DEFAULT py-gutter-md px-gutter-sm h-full flex flex-col items-center justify-center gap-gutter-xs text-center transition-transform duration-tap-feedback active:scale-95">
+            <span data-cat-count="Study" class="font-mono text-title-md text-secondary tabular-nums">0</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Study</span>
+          </a>
+          <a href="tasks.html?category=Work" class="glass-card rounded-DEFAULT py-gutter-md px-gutter-sm h-full flex flex-col items-center justify-center gap-gutter-xs text-center transition-transform duration-tap-feedback active:scale-95">
+            <span data-cat-count="Work" class="font-mono text-title-md text-primary tabular-nums">0</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Work</span>
+          </a>
+          <a href="tasks.html?category=Others" class="glass-card rounded-DEFAULT py-gutter-md px-gutter-sm h-full flex flex-col items-center justify-center gap-gutter-xs text-center transition-transform duration-tap-feedback active:scale-95">
+            <span data-cat-count="Others" class="font-mono text-title-md text-success tabular-nums">0</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Others</span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="today-tasks-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between">
+          <h2 id="today-tasks-heading" class="font-headline text-title-md text-on-surface">Today's Tasks</h2>
+          <a href="tasks.html" class="font-label text-label-lg text-primary hover:opacity-80">View all</a>
+        </div>
+        <div id="today-task-list" class="flex flex-col gap-gutter-md"></div>
+      </section>
+    </main>
+
+    <div class="fixed bottom-24 left-1/2 -translate-x-1/2 w-full max-w-[390px] px-page-margin pointer-events-none z-40 flex justify-end">
+      <a href="add-task.html" aria-label="Add new task" class="pointer-events-auto neu-primary inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary text-on-primary transition-transform duration-tap-feedback ease-tap-feedback hover:opacity-95 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+        <span class="material-symbols-outlined text-[26px]">add</span>
+      </a>
+    </div>
+
+    <div id="bottom-nav-slot"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

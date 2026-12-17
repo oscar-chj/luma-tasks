@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Tasks — Luma Tasks</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="tasks" class="bg-gradient-to-br from-surface via-surface to-surface-container min-h-screen text-on-surface font-body antialiased">
+
+  <div class="relative max-w-[390px] mx-auto min-h-screen px-page-margin pt-6 pb-dock-offset overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute -top-10 left-1/2 w-56 h-56 rounded-full bg-muted-purple/15 blur-2xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute bottom-32 -left-16 w-48 h-48 rounded-full bg-dusty-blue/25 blur-2xl"></div>
+
+    <header class="relative z-10 flex items-center justify-between gap-gutter-md mb-gutter-xl">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-on-surface">All Tasks</h1>
+        <p id="tasks-summary" class="font-body text-body-sm text-on-surface-variant tabular-nums">0 tasks · 0 completed</p>
+      </div>
+      <a href="add-task.html" aria-label="Add new task" class="neu-surface inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface text-on-surface transition-transform duration-tap-feedback active:scale-95">
+        <span class="material-symbols-outlined text-[22px]">add</span>
+      </a>
+    </header>
+
+    <main class="relative z-10 flex flex-col gap-gutter-xl">
+      <div role="tablist" aria-label="Filter tasks" class="neu-inset rounded-lg p-1.5 bg-surface grid grid-cols-4 gap-1">
+        <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-tab neu-surface bg-surface-glass text-primary rounded-DEFAULT py-gutter-sm font-label text-label-sm transition-all duration-tap-feedback">All</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="today" class="filter-tab text-on-surface-variant rounded-DEFAULT py-gutter-sm font-label text-label-sm transition-all duration-tap-feedback">Today</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="upcoming" class="filter-tab text-on-surface-variant rounded-DEFAULT py-gutter-sm font-label text-label-sm transition-all duration-tap-feedback">Upcoming</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="completed" class="filter-tab text-on-surface-variant rounded-DEFAULT py-gutter-sm font-label text-label-sm transition-all duration-tap-feedback">Completed</button>
+      </div>
+
+      <div id="category-filter-banner" hidden class="flex items-center justify-between glass-card rounded-DEFAULT px-gutter-md py-gutter-sm">
+        <span class="font-body text-body-sm text-on-surface-variant">Category: <strong id="category-filter-name" class="text-primary font-semibold"></strong></span>
+        <button id="clear-category-filter" type="button" class="font-label text-label-sm text-primary hover:opacity-80">Clear</button>
+      </div>
+
+      <div id="all-tasks-list" class="flex flex-col gap-gutter-md"></div>
+    </main>
+
+    <div id="bottom-nav-slot"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

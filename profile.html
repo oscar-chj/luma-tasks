@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &amp; Settings — Luma Tasks</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="profile" class="bg-gradient-to-br from-surface via-surface to-surface-container min-h-screen text-on-surface font-body antialiased">
+
+  <div class="relative max-w-[390px] mx-auto min-h-screen px-page-margin pt-6 pb-dock-offset overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute -top-10 -left-10 w-52 h-52 rounded-full bg-muted-purple/20 blur-2xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-72 -right-14 w-48 h-48 rounded-full bg-dusty-blue/25 blur-2xl"></div>
+
+    <header class="relative z-10 mb-gutter-xl">
+      <h1 class="font-headline text-headline-lg text-on-surface">Profile &amp; Settings</h1>
+    </header>
+
+    <main class="relative z-10 flex flex-col gap-section">
+      <section aria-label="User profile" class="glass-card rounded-xl p-gutter-xl flex items-center gap-gutter-lg">
+        <div class="p-1 rounded-full neu-surface bg-surface shrink-0">
+          <img src="assets/avatar.png" alt="Alex Rivera" class="w-16 h-16 rounded-full object-cover">
+        </div>
+        <div class="min-w-0 flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-on-surface">Alex Rivera</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">Product Designer · Focus Mode</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="stats-heading" class="flex flex-col gap-gutter-md">
+        <h2 id="stats-heading" class="font-headline text-headline-md text-on-surface">Productivity</h2>
+        <div class="grid grid-cols-3 gap-gutter-md items-stretch">
+          <article class="glass-card rounded-lg p-gutter-md h-full flex flex-col justify-between gap-gutter-sm text-center">
+            <span class="mx-auto w-9 h-9 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]">task_alt</span>
+            </span>
+            <div>
+              <p id="stat-completed" class="font-headline text-headline-md text-on-surface tabular-nums">0</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Completed</p>
+            </div>
+          </article>
+
+          <article class="glass-card rounded-lg p-gutter-md h-full flex flex-col justify-between gap-gutter-sm text-center">
+            <span class="mx-auto w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]">local_fire_department</span>
+            </span>
+            <div>
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">7d</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Streak</p>
+            </div>
+          </article>
+
+          <article class="glass-card rounded-lg p-gutter-md h-full flex flex-col justify-between gap-gutter-sm text-center">
+            <span class="mx-auto w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]">trending_up</span>
+            </span>
+            <div>
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">88%</p>
+              <p class="font-body text-body-sm text-on-surface-variant">On Time</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="notif-heading" class="flex flex-col gap-gutter-md">
+        <h2 id="notif-heading" class="font-headline text-headline-md text-on-surface">Notifications</h2>
+        <div class="glass-card rounded-xl p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-on-surface">Task reminders</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Alert 15 minutes before due time</span>
+            </div>
+            <button type="button" role="switch" data-setting="reminders" aria-checked="true" aria-label="Task reminders" class="neu-switch neu-toggle-track relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-primary p-1 transition-colors duration-state-change">
+              <span class="neu-toggle-thumb pointer-events-none block h-5 w-5 rounded-full bg-on-primary translate-x-5 transition-transform duration-state-change"></span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-on-surface">Morning summary</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Daily 8:00 AM digest of priorities</span>
+            </div>
+            <button type="button" role="switch" data-setting="morningSummary" aria-checked="true" aria-label="Morning summary" class="neu-switch neu-toggle-track relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-primary p-1 transition-colors duration-state-change">
+              <span class="neu-toggle-thumb pointer-events-none block h-5 w-5 rounded-full bg-on-primary translate-x-5 transition-transform duration-state-change"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="appearance-heading" class="flex flex-col gap-gutter-md">
+        <h2 id="appearance-heading" class="font-headline text-headline-md text-on-surface">Appearance</h2>
+        <div class="glass-card rounded-xl p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-9 h-9 rounded-DEFAULT bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">palette</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface">Theme palette</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Soft Lavender Glass</span>
+              </div>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Active</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-md">
+            <span class="font-title text-title-md text-on-surface">Compact task cards</span>
+            <button type="button" role="switch" data-setting="compactCards" aria-checked="false" aria-label="Compact task cards" class="neu-switch neu-toggle-track relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-surface p-1 transition-colors duration-state-change">
+              <span class="neu-toggle-thumb pointer-events-none block h-5 w-5 rounded-full bg-surface-glass translate-x-0 transition-transform duration-state-change"></span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-md">
+            <span class="font-title text-title-md text-on-surface">Tactile haptics</span>
+            <button type="button" role="switch" data-setting="haptics" aria-checked="true" aria-label="Tactile haptics" class="neu-switch neu-toggle-track relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-primary p-1 transition-colors duration-state-change">
+              <span class="neu-toggle-thumb pointer-events-none block h-5 w-5 rounded-full bg-on-primary translate-x-5 transition-transform duration-state-change"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="bottom-nav-slot"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
